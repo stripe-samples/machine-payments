@@ -41,6 +41,7 @@ const mppSecretKey = crypto
   .digest("base64");
 
 const stripeClient = new StripeClient(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: "2026-11-18.endive" as StripeClient.LatestApiVersion,
   appInfo: {
     name: "stripe-samples/machine-payments",
     url: "https://github.com/stripe-samples/machine-payments",

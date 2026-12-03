@@ -22,6 +22,7 @@ if (!process.env.BASE_URL) {
 }
 
 const stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2026-11-18.endive" as Stripe.LatestApiVersion,
   appInfo: {
     name: "stripe-samples/machine-payments",
     url: "https://github.com/stripe-samples/machine-payments",

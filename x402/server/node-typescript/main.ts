@@ -33,8 +33,7 @@ if (!process.env.TEMPO_DEPOSIT_ADDRESS) {
 const TEMPO_DEPOSIT_ADDRESS = process.env.TEMPO_DEPOSIT_ADDRESS.toLowerCase();
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  // @ts-expect-error preview API version required for crypto PaymentIntents
-  apiVersion: "2026-05-27.preview",
+  apiVersion: "2026-05-27.preview" as Stripe.LatestApiVersion,
   appInfo: {
     name: "stripe-samples/machine-payments",
     url: "https://github.com/stripe-samples/machine-payments",
