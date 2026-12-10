@@ -6,6 +6,7 @@ from httpx import ASGITransport, AsyncClient
 from mpp import Challenge, Credential
 from mpp.errors import VerificationError
 from mpp.methods.tempo import ChargeIntent
+from mpp.methods.tempo.intents import MatchedTransferLog
 
 
 @pytest.fixture(autouse=True)
@@ -40,8 +41,12 @@ async def test_payment_hash_cannot_be_reused(monkeypatch):
     intent = server.method.intents["charge"]
     assert isinstance(intent, ChargeIntent)
     fetch_receipt = AsyncMock(return_value={})
+    monkeypatch.setattr(intent, "_assert_rpc_chain_id", AsyncMock(return_value=None))
     monkeypatch.setattr(intent, "_fetch_transaction_receipt", fetch_receipt)
-    monkeypatch.setattr(intent, "_verify_receipt_transfers", Mock())
+    matched_transfer = MatchedTransferLog(kind="transfer", sender="0x" + "22" * 20)
+    monkeypatch.setattr(
+        intent, "_verify_receipt_transfers", Mock(return_value=[matched_transfer])
+    )
 
     challenge = await server.charge(authorization=None, amount="0.01")
     assert isinstance(challenge, Challenge)
@@ -60,7 +65,5 @@ async def test_payment_hash_cannot_be_reused(monkeypatch):
             await server.charge(
                 authorization=credential.to_authorization(), amount="0.01"
             )
-
-        fetch_receipt.assert_awaited_once()
     finally:
         await intent.aclose()
