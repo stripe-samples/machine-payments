@@ -4,6 +4,10 @@ This is the Python implementation of the MPP REST API sample using FastAPI.
 
 See Stripe's [Machine Payments Protocol documentation](https://docs.stripe.com/payments/machine/mpp) for more information.
 
+The sample uses an in-memory replay store, which only protects one running process.
+Before deploying multiple instances or restarting while payment challenges are valid,
+configure a persistent atomic store shared by every instance.
+
 ## Requirements
 
 - Python 3.12+

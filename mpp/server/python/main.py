@@ -14,6 +14,7 @@ from mpp.methods.tempo import (
     tempo,
 )
 from mpp.server import Mpp  # pyright: ignore[reportPrivateImportUsage]
+from mpp.store import MemoryStore
 
 load_dotenv()
 
@@ -60,9 +61,12 @@ server = Mpp.create(
         intents={"charge": ChargeIntent()},
         currency=TEMPO_USDC,
         recipient=TEMPO_DEPOSIT_ADDRESS,
-        decimals=2,
+        decimals=6,  # Tempo USDC has six decimal places.
     ),
     secret_key=mpp_secret_key,
+    # Protect this single-process sample from reusing a payment transaction.
+    # Production deployments need a persistent atomic store shared by all instances.
+    store=MemoryStore(),
 )
 
 app = FastAPI(title="MPP REST API")
