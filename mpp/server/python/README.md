@@ -2,12 +2,11 @@
 
 This is the Python implementation of the MPP REST API sample using FastAPI.
 
-The sample charges 0.01 USDC (10,000 atomic units on Tempo) and uses an
-in-memory store to reject reused payments. This store is local to one process
-and resets on restart. Use a persistent, shared atomic store before deploying
-to production so replay protection survives restarts and applies across workers.
-
 See Stripe's [Machine Payments Protocol documentation](https://docs.stripe.com/payments/machine/mpp) for more information.
+
+The sample uses an in-memory replay store, which only protects one running process.
+Before deploying multiple instances or restarting while payment challenges are valid,
+configure a persistent atomic store shared by every instance.
 
 ## Requirements
 
