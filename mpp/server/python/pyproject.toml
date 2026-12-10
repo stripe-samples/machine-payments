@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "MPP REST API sample with FastAPI and Stripe Payment Tokens"
 requires-python = ">=3.12"
 dependencies = [
-    "pympp[tempo]>=0.10.0",
+    "pympp[tempo]>=0.15.1,<0.16",
     "fastapi>=0.115.0",
     "python-dotenv>=1.0.0",
     "stripe>=16.1.0",
